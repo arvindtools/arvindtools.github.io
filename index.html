@@ -128,7 +128,28 @@ footer{text-align:center;padding:30px;color:#64748b;margin-top:35px}
 <button class="secondary" onclick="closeTools()">Close</button>
 </section>
 </main>
+<button onclick="openTool('imageCompressor')">
+  Image Compressor
+</button>
+<section class="panel" id="imageCompressor">
+  <h2>Image Compressor</h2>
+  <p>Select an image to reduce its size.</p>
 
+  <input type="file" id="imageFile" accept="image/*">
+
+  <p>Image Quality</p>
+  <input type="range" id="imageQuality"
+         min="10" max="100" value="70">
+
+  <p id="imageSize">Original size: -</p>
+
+  <button onclick="compressImage()">Compress Image</button>
+
+  <div id="compressedResult"></div>
+
+  <button class="secondary" onclick="closeTools()">Close</button>
+</section>
+  
 <footer>
 <p>© 2026 Arvind Tools. All Rights Reserved.</p>
 <p>Free Online Tools for Everyone ❤️</p>
@@ -181,13 +202,86 @@ function clearCalc(){document.getElementById('calcDisplay').value='';}
 function calculate(){
 let d=document.getElementById('calcDisplay');
 let s=d.value;
-if(!/^[0-9+\-*/.() ]+$/.test(s)){d.value='Error';return;}
+>if(!/^[0-9+\-*/.() ]+$/.test(s)){d.value='Error';return;}
 try{
 let result=Function('"use strict";return ('+s+')')();
 d.value=Number.isFinite(result)?result:'Error';
 }catch(e){d.value='Error';}
 }
-</script>
+function compressImage() {
+  const file = document.getElementById('imageFile').files[0];
+  const quality = Number(document.getElementById('imageQuality').value) / 100;
+  const result = document.getElementById('compressedResult');
+  const sizeInfo = document.getElementById('imageSize');
+
+  if (!file) {
+    alert('Please select an image first!');
+    return;
+  }
+
+  if (!file.type.startsWith('image/')) {
+    alert('Please select a valid image.');
+    return;
+  }
+
+  const img = new Image();
+  const reader = new FileReader();
+
+  reader.onload = function(e) {
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      canvas.width = img.naturalWidth;
+      canvas.height = img.naturalHeight;
+
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = '#ffffff';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0);
+
+      canvas.toBlob(function(blob) {
+        if (!blob) {
+          alert('Image compression failed.');
+          return;
+        }
+
+        const url = URL.createObjectURL(blob);
+        const oldUrl = result.dataset.imageUrl;
+        if (oldUrl) URL.revokeObjectURL(oldUrl);
+
+        result.dataset.imageUrl = url;
+
+        const originalKB = (file.size / 1024).toFixed(2);
+        const newKB = (blob.size / 1024).toFixed(2);
+
+        sizeInfo.innerText =
+          'Original: ' + originalKB + ' KB | Compressed: ' + newKB + ' KB';
+
+        result.innerHTML = '';
+
+        const preview = document.createElement('img');
+        preview.src = url;
+        preview.style.maxWidth = '100%';
+        preview.style.marginTop = '15px';
+        result.appendChild(preview);
+
+        const download = document.createElement('a');
+        download.href = url;
+        download.download = 'arvind-tools-compressed.jpg';
+        download.innerText = 'Download Compressed Image';
+        download.style.display = 'block';
+        download.style.marginTop = '15px';
+        result.appendChild(download);
+
+      }, 'image/jpeg', quality);
+    };
+
+    img.src = e.target.result;
+  };
+
+  reader.readAsDataURL(file);
+    }
+        
+</script
 </body>
   </html>
   
