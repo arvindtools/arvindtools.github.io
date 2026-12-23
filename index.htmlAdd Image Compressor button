@@ -202,7 +202,7 @@ function clearCalc(){document.getElementById('calcDisplay').value='';}
 function calculate(){
 let d=document.getElementById('calcDisplay');
 let s=d.value;
->if(!/^[0-9+\-*/.() ]+$/.test(s)){d.value='Error';return;}
+if(!/^[0-9+\-*/.() ]+$/.test(s)){d.value='Error';return;}
 try{
 let result=Function('"use strict";return ('+s+')')();
 d.value=Number.isFinite(result)?result:'Error';
