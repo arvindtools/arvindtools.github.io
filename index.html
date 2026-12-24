@@ -69,6 +69,54 @@ footer{text-align:center;padding:30px;color:#64748b;margin-top:35px}
   border: 4px solid #60a5fa;
   margin: 15px auto;
   display: block;
+  }margin: 15px auto;
+display: block;
+}
+
+.ai-chat {
+  background: #ffffff;
+  padding: 20px;
+  margin: 20px auto;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+  max-width: 700px;
+}
+
+.ai-chat h2 {
+  text-align: center;
+  color: #2563eb;
+}
+
+.chat-box {
+  background: #f3f4f6;
+  padding: 15px;
+  border-radius: 12px;
+}
+
+#chatMessages {
+  min-height: 100px;
+  padding: 10px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+}
+
+.chat-input button {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
   }</style>
 </head>
 <body>
@@ -99,7 +147,17 @@ footer{text-align:center;padding:30px;color:#64748b;margin-top:35px}
 
 <main class="container">
 <h2 class="section-title">🚀 Popular Tools</h2>
-
+<section class="ai-chat">
+  <h2>🤖 Ask Arvind AI</h2>
+  <p>Ask anything, get instant answers!</p>
+  <div class="chat-box">
+    <div id="chatMessages">नमस्ते! मैं Arvind AI हूँ। मुझसे कुछ भी पूछें।</div>
+    <div class="chat-input">
+      <input type="text" id="userMessage" placeholder="Message Arvind AI...">
+      <button onclick="sendMessage()">➤</button>
+    </div>
+  </div>
+</section>
 <div class="tools" id="toolList">
 <div class="card" data-name="qr code generator" onclick="openTool('qr')">
 <div class="emoji">📱</div><h3>QR Code Generator</h3>
@@ -344,7 +402,19 @@ function compressImage() {
   reader.readAsDataURL(file);
     }
         
-</script
+</script>
+  function sendMessage() {
+  const input = document.getElementById("userMessage");
+  const messages = document.getElementById("chatMessages");
+  const message = input.value.trim();
+
+  if (message === "") return;
+
+  messages.innerHTML += "<p><b>You:</b> " + message.replace(/</g, "&lt;").replace(/>/g, "&gt;") + "</p>";
+  messages.innerHTML += "<p><b>Arvind AI:</b> आपका संदेश मिल गया! असली AI जवाब की सुविधा अभी जोड़नी बाकी है।</p>";
+
+  input.value = "";
+}
 </body>
   </html>
   
