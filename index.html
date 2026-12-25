@@ -231,42 +231,7 @@ display: block;
 <main class="container">
 <h2 class="section-title">🚀 Popular Tools</h2>
 
-<section class="ai-chat">
-  <h2>🤖 Ask Arvind AI <span>⭐</span></h2>
-  <p>Your personal AI assistant</p>
 
-  <div class="chat-box">
-    <div id="chatMessages">
-      <p>नमस्ते! 👋 मैं Arvind AI हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?</p>
-    </div>
-
-    <div class="chat-input">
-      <button type="button" class="chat-icon">＋</button>
-      <div class="plus-menu" id="plusMenu">
-  <button type="button" onclick="document.getElementById('photoUpload').click()">🖼️ Upload Photo</button>
-  <button type="button" onclick="document.getElementById('fileUpload').click()">📄 Upload File</button>
-  <button type="button" onclick="document.getElementById('cameraUpload').click()">📷 Take Photo</button>
-  <button type="button" onclick="alert('AI Image Generator जल्द आएगा!')">🎨 Create Image</button>
-  <button type="button" onclick="alert('Web Search जल्द आएगा!')">🌐 Search the Web</button>
-  <button type="button" onclick="alert('Code Assistant जल्द आएगा!')">💻 Code Assistant</button>
-      </div>
-      <input type="file" id="photoUpload" accept="image/*" hidden>
-<input type="file" id="fileUpload" hidden>
-<input type="file" id="cameraUpload" accept="image/*" capture="environment" hidden>
-      <input type="text" id="userMessage"
-        placeholder="Message Arvind AI...">
-
-      <button type="button" onclick="startVoice()">🎤</button>
-      <button type="button" onclick="sendMessage()">➤</button>
-    </div>
-
-    <div class="chat-actions">
-      <button type="button" onclick="startVoice()">🔵 Voice Chat</button>
-      <button type="button" onclick="alert('AI Image Generator जल्द आएगा!')">🖼️ Create Image</button>
-      <button type="button" onclick="alert('Premium plans जल्द आएंगे!')">⭐ Premium</button>
-    </div>
-  </div>
-</section>
   
 <div class="tools" id="toolList">
 <div class="card" data-name="qr code generator" onclick="openTool('qr')">
