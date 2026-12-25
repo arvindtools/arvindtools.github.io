@@ -144,6 +144,7 @@ display: block;
 
 .chat-input {
   align-items: center;
+  position: relative;
   background: white;
   border: 1px solid #ddd;
   border-radius: 18px;
@@ -171,7 +172,34 @@ display: block;
   color: #2563eb;
   cursor: pointer;
 }
-  
+  .plus-menu {
+  display: none;
+  position: absolute;
+  bottom: 65px;
+  left: 10px;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 14px;
+  padding: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+  z-index: 100;
+  width: 210px;
+}
+
+.plus-menu button {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: white;
+  text-align: left;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.plus-menu button:hover {
+  background: #f0f4ff;
+  }
 </style>
 </head>
 <body>
@@ -214,8 +242,17 @@ display: block;
 
     <div class="chat-input">
       <button type="button" class="chat-icon">＋</button>
+      <div class="plus-menu" id="plusMenu">
+  <button type="button" onclick="document.getElementById('photoUpload').click()">🖼️ Upload Photo</button>
+  <button type="button" onclick="document.getElementById('fileUpload').click()">📄 Upload File</button>
+  <button type="button" onclick="document.getElementById('cameraUpload').click()">📷 Take Photo</button>
+  <button type="button" onclick="alert('AI Image Generator जल्द आएगा!')">🎨 Create Image</button>
+  <button type="button" onclick="alert('Web Search जल्द आएगा!')">🌐 Search the Web</button>
+  <button type="button" onclick="alert('Code Assistant जल्द आएगा!')">💻 Code Assistant</button>
+      </div>
       <input type="file" id="photoUpload" accept="image/*" hidden>
-
+<input type="file" id="fileUpload" hidden>
+<input type="file" id="cameraUpload" accept="image/*" capture="environment" hidden>
       <input type="text" id="userMessage"
         placeholder="Message Arvind AI...">
 
@@ -507,6 +544,15 @@ function compressImage() {
 
   recognition.start();
   }
+  document.querySelector(".chat-icon").addEventListener("click", function() {
+  const menu = document.getElementById("plusMenu");
+
+  if (menu.style.display === "block") {
+    menu.style.display = "none";
+  } else {
+    menu.style.display = "block";
+  }
+});
 </script>
 </body>
 </html>
