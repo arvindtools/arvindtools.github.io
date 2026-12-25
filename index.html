@@ -544,6 +544,55 @@ function compressImage() {
   }
 });
 </script>
+  <script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+
+import {
+  getAuth,
+  GoogleAuthProvider,
+  signInWithPopup,
+  onAuthStateChanged,
+  signOut
+} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyAIU-XqPoDRaRZVt25hBvVYGcEfkLc6HGE",
+  authDomain: "arvind-tools.firebaseapp.com",
+  projectId: "arvind-tools",
+  storageBucket: "arvind-tools.firebasestorage.app",
+  messagingSenderId: "607472647365",
+  appId: "1:607472647365:web:fa0fe28ace968ed87e84ac",
+  measurementId: "G-MD5FVGPK20"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const provider = new GoogleAuthProvider();
+
+const loginBtn = document.querySelector(".login-btn");
+
+onAuthStateChanged(auth, (user) => {
+  if (user) {
+    loginBtn.textContent = "👤 " + user.email;
+    loginBtn.title = "Logout";
+  } else {
+    loginBtn.textContent = "👤 Login";
+    loginBtn.title = "Login with Google";
+  }
+});
+
+loginBtn.addEventListener("click", async () => {
+  try {
+    if (auth.currentUser) {
+      await signOut(auth);
+    } else {
+      await signInWithPopup(auth, provider);
+    }
+  } catch (error) {
+    alert("Login error: " + error.message);
+  }
+});
+  </script>
 </body>
 </html>
   
