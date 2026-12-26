@@ -340,6 +340,17 @@ display: block;
   .side-menu-back{
   background:white;
   color:#111;
+  border:1px solid #ddd;
+  border-radius:8px;
+  font-size:20px;
+  font-weight:bold;
+  padding:10px 18px;
+  margin-bottom:20px;
+  cursor:pointer;
+  width:auto;
+  }
+  background:white;
+  color:#111;
   border:none;
   font-size:25px;
   width:40px;
@@ -369,7 +380,7 @@ display: block;
 </nav>
 </header>
 <div class="side-menu" id="sideMenu">
-<button class="side-menu-back" onclick="closeSideMenu()">←</button>
+<button class="side-menu-back" onclick="closeSideMenu()">← Back</button>
   <h2>Arvind Tools</h2>
 
   <div class="menu-links">
@@ -532,6 +543,17 @@ display: block;
 }
 
 function closeSideMenu(){
+  document.addEventListener("click", function(event){
+  const menu = document.getElementById("sideMenu");
+
+  if(
+    menu.classList.contains("open") &&
+    !menu.contains(event.target) &&
+    !event.target.closest(".menu-icon")
+  ){
+    closeSideMenu();
+  }
+});
   document.getElementById("sideMenu").classList.remove("open");
 }
 function openTool(id){
@@ -579,7 +601,10 @@ function showUsageHistory(){
     const button = document.createElement("button");
     button.textContent = "🛠️ " + item.name;
     button.style.cssText = "display:block;width:100%;padding:12px;margin:5px 0;background:white;color:#111;border:1px solid #ddd;border-radius:8px;text-align:left;";
-    button.onclick = () => openTool(item.id);
+    button.onclick = () => {
+  closeSideMenu();
+  openTool(item.id);
+};
     box.appendChild(button);
   });
 }
