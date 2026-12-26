@@ -272,13 +272,78 @@ display: block;
 .profile-menu button:hover{
   background:#f1f5f9;
   }
+  .side-menu{
+  position:fixed;
+  top:0;
+  left:-320px;
+  width:280px;
+  max-width:85%;
+  height:100vh;
+  background:white;
+  color:#111;
+  z-index:10000;
+  padding:20px;
+  box-shadow:2px 0 15px rgba(0,0,0,0.15);
+  transition:left 0.3s ease;
+  display:flex;
+  flex-direction:column;
+}
+
+.side-menu.open{
+  left:0;
+}
+
+.side-menu h2{
+  margin:0 0 35px;
+  font-size:24px;
+}
+
+.menu-links div{
+  padding:13px 5px;
+  font-size:18px;
+  cursor:pointer;
+}
+
+.usage-box{
+  flex:1;
+  min-height:150px;
+  overflow-y:auto;
+  background:#f5f5f7;
+  border:1px solid #ddd;
+  border-radius:15px;
+  padding:15px;
+  margin:25px 0;
+}
+
+.usage-box h3{
+  margin-top:0;
+}
+
+.menu-profile{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:10px 0;
+}
+
+.menu-profile p{
+  margin:3px 0;
+  color:#666;
+}
+
+.profile-avatar{
+  background:#0d9488;
+  color:white;
+  border-radius:50%;
+  padding:12px;
+}
 </style>
 </head>
 <body>
 
 <header>
 <nav>
-  <button class="menu-icon" onclick="this.classList.toggle('active')">☰</button>
+  <button class="menu-icon" onclick="document.getElementById('sideMenu').classList.toggle('open')">☰</button>
 <div class="logo">🛠️ Arvind <span>Tools</span></div>
 <div class="profile-area">
   <button class="login-btn">
@@ -293,7 +358,33 @@ display: block;
 </div>
 </nav>
 </header>
+<div class="side-menu" id="sideMenu">
 
+  <h2>Arvind Tools</h2>
+
+  <div class="menu-links">
+    <div onclick="alert('About Arvind Tools')">ⓘ About</div>
+    <div onclick="alert('Premium Coming Soon')">♛ Premium</div>
+    <div onclick="alert('More Coming Soon')">••• More</div>
+    <div onclick="alert('Website Owner')">♙ Owner</div>
+  </div>
+
+  <div class="usage-box">
+    <h3>Usage</h3>
+    <div id="usageHistory">
+      <p>अभी कोई Tool इस्तेमाल नहीं किया गया।</p>
+    </div>
+  </div>
+
+  <div class="menu-profile">
+    <div class="profile-avatar">AG</div>
+    <div>
+      <strong id="menuUserName">Guest</strong>
+      <p>Free</p>
+    </div>
+  </div>
+
+</div>
 <section class="hero">
 <h1>All Tools, One Place!</h1>
 <p>आपके सभी जरूरी Online Tools बिल्कुल मुफ्त।</p>
@@ -426,10 +517,56 @@ display: block;
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
 function openTool(id){
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
-document.getElementById(id).classList.add('active');
-document.getElementById(id).scrollIntoView({behavior:'smooth'});
+
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+
+  document.getElementById(id).classList.add('active');
+
+  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+
+  const toolNames = {
+    qr: "QR Code Generator",
+    word: "Word Counter",
+    pass: "Password Generator",
+    calc: "Calculator"
+  };
+
+  let history = JSON.parse(localStorage.getItem("toolHistory") || "[]");
+
+  history = history.filter(item => item.id !== id);
+
+  history.unshift({id:id, name:toolNames[id] || id});
+
+  localStorage.setItem("toolHistory", JSON.stringify(history));
+
+  showUsageHistory();
 }
+
+function showUsageHistory(){
+
+  const history = JSON.parse(localStorage.getItem("toolHistory") || "[]");
+
+  const box = document.getElementById("usageHistory");
+
+  if(!box) return;
+
+  box.innerHTML = "";
+
+  if(history.length === 0){
+    box.innerHTML = "<p>अभी कोई Tool इस्तेमाल नहीं किया गया।</p>";
+    return;
+  }
+
+  history.forEach(item => {
+    const button = document.createElement("button");
+    button.textContent = "🛠️ " + item.name;
+    button.style.cssText = "display:block;width:100%;padding:12px;margin:5px 0;background:white;color:#111;border:1px solid #ddd;border-radius:8px;text-align:left;";
+    button.onclick = () => openTool(item.id);
+    box.appendChild(button);
+  });
+}
+
+showUsageHistory();
 function closeTools(){
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 }
