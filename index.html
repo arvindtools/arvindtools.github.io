@@ -358,6 +358,47 @@ display: block;
   margin-bottom:20px;
   cursor:pointer;
   }
+  /* Chat Arvind AI Full Screen */
+#chat.panel.active{
+  display:flex;
+  position:fixed;
+  inset:0;
+  z-index:9999;
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  margin:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+  overflow:hidden;
+  flex-direction:column;
+  background:#fff;
+}
+
+#chat .ai-chat{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  height:100%;
+  max-width:800px;
+  margin:auto;
+  padding:12px;
+  overflow:hidden;
+}
+
+#chat .chat-box{
+  flex:1;
+  overflow-y:auto;
+  min-height:0;
+}
+
+#chat .chat-input{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  padding-bottom:10px;
+  }
 </style>
 </head>
 <body>
@@ -589,7 +630,11 @@ function openTool(id){
 
   document.getElementById(id).classList.add('active');
 
+  if(id === "chat"){
+  window.scrollTo(0,0);
+}else{
   document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }
 
   const toolNames = {
     chat: "Chat Arvind AI",
