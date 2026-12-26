@@ -337,13 +337,23 @@ display: block;
   border-radius:50%;
   padding:12px;
 }
+  .side-menu-back{
+  background:white;
+  color:#111;
+  border:none;
+  font-size:25px;
+  width:40px;
+  padding:5px;
+  margin-bottom:20px;
+  cursor:pointer;
+  }
 </style>
 </head>
 <body>
 
 <header>
 <nav>
-  <button class="menu-icon" onclick="document.getElementById('sideMenu').classList.toggle('open')">☰</button>
+  <button class="menu-icon" onclick="toggleSideMenu()">☰</button>
 <div class="logo">🛠️ Arvind <span>Tools</span></div>
 <div class="profile-area">
   <button class="login-btn">
@@ -359,7 +369,7 @@ display: block;
 </nav>
 </header>
 <div class="side-menu" id="sideMenu">
-
+<button class="side-menu-back" onclick="closeSideMenu()">←</button>
   <h2>Arvind Tools</h2>
 
   <div class="menu-links">
@@ -516,6 +526,14 @@ display: block;
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
+  function toggleSideMenu(){
+  const menu = document.getElementById("sideMenu");
+  menu.classList.toggle("open");
+}
+
+function closeSideMenu(){
+  document.getElementById("sideMenu").classList.remove("open");
+}
 function openTool(id){
 
   document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
