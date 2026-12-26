@@ -1,5 +1,5 @@
-
-<!DOCTYPE html>
+<!DOCTYPE
+ html>
 <html lang="hi">
 <head>
   <meta name="google-site-verification" content="WQPHFjWMfHBSRF-Q6Tq0Xse2RRTNPptMlZFiwPnVnI8" />
@@ -399,6 +399,42 @@ display: block;
   gap:5px;
   padding-bottom:10px;
   }
+  /* Chat Arvind AI Separate Screen */
+body.chat-open{
+  overflow:hidden;
+}
+
+body.chat-open header,
+body.chat-open .hero,
+body.chat-open .container,
+body.chat-open footer{
+  display:none !important;
+}
+
+body.chat-open #chat.panel.active{
+  display:flex !important;
+  position:fixed !important;
+  inset:0 !important;
+  z-index:999999 !important;
+  width:100% !important;
+  height:100vh !important;
+  height:100dvh !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:white !important;
+  border-radius:0 !important;
+  overflow:hidden !important;
+  flex-direction:column !important;
+}
+
+body.chat-open #chat .ai-chat{
+  width:100%;
+  height:100%;
+  max-width:800px;
+  margin:auto;
+  display:flex;
+  flex-direction:column;
+  }
 </style>
 </head>
 <body>
@@ -635,8 +671,10 @@ function openTool(id){
   document.getElementById(id).classList.add('active');
 
   if(id === "chat"){
+  document.body.classList.add("chat-open");
   window.scrollTo(0,0);
 }else{
+  document.body.classList.remove("chat-open");
   document.getElementById(id).scrollIntoView({behavior:'smooth'});
   }
 
@@ -707,6 +745,7 @@ button.textContent =
 
 showUsageHistory();
 function closeTools(){
+document.body.classList.remove("chat-open");
 document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
 }
 function searchTools(){
