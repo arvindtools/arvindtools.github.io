@@ -599,7 +599,25 @@ function showUsageHistory(){
 
   history.forEach(item => {
     const button = document.createElement("button");
-    button.textContent = "🛠️ " + item.name;
+     const toolIcons = {
+  qr: "📱",
+  word: "📝",
+  pass: "🔐",
+  calc: "🧮",
+  imageCompressor: "🖼️"
+};
+
+const toolNames = {
+  qr: "QR Code Generator",
+  word: "Word Counter",
+  pass: "Password Generator",
+  calc: "Calculator",
+  imageCompressor: "Image Compressor"
+};
+
+button.textContent =
+  (toolIcons[item.id] || "🛠️") + " " +
+  (toolNames[item.id] || item.name);
     button.style.cssText = "display:block;width:100%;padding:12px;margin:5px 0;background:white;color:#111;border:1px solid #ddd;border-radius:8px;text-align:left;";
     button.onclick = () => {
   closeSideMenu();
