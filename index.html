@@ -481,12 +481,15 @@ display: block;
 <p>आसानी से गणना करें।</p>
 </div>
 </div>
+
 <section class="panel" id="chat">
 
   <div class="ai-chat">
-    <button class="secondary" onclick="closeTools()">← Back</button>
 
-    <h2>💬 Ask Arvind AI</h2>
+    <div class="chat-header">
+      <button class="secondary" onclick="closeTools()">←</button>
+      <h2>😊 Ask Arvind AI ⭐</h2>
+    </div>
 
     <div class="chat-box">
       <div id="chatMessages">
@@ -495,7 +498,7 @@ display: block;
     </div>
 
     <div class="chat-input">
-      <button class="chat-icon" onclick="alert('Plus Menu')">+</button>
+      <button class="chat-icon" onclick="alert('Plus Menu')">＋</button>
       <input type="text" id="chatInput" placeholder="Message Arvind AI...">
       <button onclick="sendChat()">➤</button>
       <button class="chat-icon" onclick="startVoice()">🎤</button>
@@ -504,6 +507,7 @@ display: block;
   </div>
 
 </section>
+  
 <section class="panel" id="qr">
 <h2>📱 QR Code Generator</h2>
 <input id="qrText" placeholder="अपना Text या Website Link डालें">
