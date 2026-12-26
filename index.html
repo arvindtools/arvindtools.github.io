@@ -233,6 +233,45 @@ display: block;
   align-items:center;
   gap:5px;
   }
+  .profile-area{
+  position:relative;
+}
+
+.profile-menu{
+  position:absolute;
+  right:0;
+  top:55px;
+  width:260px;
+  background:white;
+  color:#111827;
+  border-radius:12px;
+  box-shadow:0 5px 20px rgba(0,0,0,0.2);
+  z-index:9999;
+  overflow:hidden;
+}
+
+.profile-email{
+  padding:15px;
+  font-weight:bold;
+  border-bottom:1px solid #ddd;
+  overflow-wrap:anywhere;
+}
+
+.profile-menu button{
+  width:100%;
+  background:white;
+  color:#111827;
+  padding:14px;
+  border:none;
+  border-radius:0;
+  text-align:left;
+  margin:0;
+  cursor:pointer;
+}
+
+.profile-menu button:hover{
+  background:#f1f5f9;
+  }
 </style>
 </head>
 <body>
@@ -241,9 +280,17 @@ display: block;
 <nav>
   <button class="menu-icon" onclick="this.classList.toggle('active')">☰</button>
 <div class="logo">🛠️ Arvind <span>Tools</span></div>
-<button class="login-btn">
-  👤 Login
-</button>
+<div class="profile-area">
+  <button class="login-btn">
+    👤 Login
+  </button>
+
+  <div class="profile-menu" id="profileMenu" style="display:none;">
+    <div class="profile-email" id="profileEmail"></div>
+    <button id="myAccountBtn">👤 My Account</button>
+    <button id="logoutBtn">🚪 Logout</button>
+  </div>
+</div>
 </nav>
 </header>
 
@@ -574,24 +621,41 @@ const loginBtn = document.querySelector(".login-btn");
 onAuthStateChanged(auth, (user) => {
   if (user) {
     loginBtn.textContent = "👤 " + user.email;
+    document.getElementById("profileEmail").textContent = user.email;
     loginBtn.title = "Logout";
   } else {
     loginBtn.textContent = "👤 Login";
     loginBtn.title = "Login with Google";
+    document.getElementById("profileEmail").textContent = "";
+document.getElementById("profileMenu").style.display = "none";
+  }
+});
+loginBtn.addEventListener("click", async () => {
+  if (auth.currentUser) {
+    const menu = document.getElementById("profileMenu");
+    menu.style.display =
+      menu.style.display === "block" ? "none" : "block";
+  } else {
+    try {
+      await signInWithPopup(auth, provider);
+    } catch (error) {
+      alert("Login error: " + error.message);
+    }
   }
 });
 
-loginBtn.addEventListener("click", async () => {
-  try {
-    if (auth.currentUser) {
-      await signOut(auth);
-    } else {
-      await signInWithPopup(auth, provider);
-    }
-  } catch (error) {
-    alert("Login error: " + error.message);
-  }
+document.getElementById("profileEmail").textContent =
+  auth.currentUser ? auth.currentUser.email : "";
+
+document.getElementById("myAccountBtn").addEventListener("click", () => {
+  alert("Your Gmail: " + auth.currentUser.email);
 });
+
+document.getElementById("logoutBtn").addEventListener("click", async () => {
+  await signOut(auth);
+  document.getElementById("profileMenu").style.display = "none";
+});
+
   </script>
 </body>
 </html>
