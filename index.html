@@ -435,6 +435,101 @@ body.chat-open #chat .ai-chat{
   display:flex;
   flex-direction:column;
   }
+ /* Ask Arvind AI Design */
+
+#chat .ai-chat{
+  display:flex;
+  flex-direction:column;
+  width:100%;
+  max-width:800px;
+  height:100%;
+  margin:auto;
+  padding:15px;
+  background:white;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+#chat .chat-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:10px 0;
+}
+
+#chat .chat-header h2{
+  color:#2864b7;
+  font-size:21px;
+  text-align:center;
+  margin:0;
+}
+
+#chat .back-btn,
+#chat .chat-menu-btn{
+  background:transparent;
+  color:#2864b7;
+  border:0;
+  font-size:22px;
+  padding:8px;
+}
+
+#chat .back-btn span{
+  display:block;
+  font-size:12px;
+}
+
+#chat .chat-subtitle{
+  font-size:16px;
+  padding:12px 0;
+  color:#333;
+}
+
+#chat .chat-box{
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  background:#f3f4f6;
+  border-radius:18px;
+  padding:18px;
+  margin-bottom:12px;
+}
+
+#chat .chat-input{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:12px;
+  border:1px solid #ddd;
+  border-radius:40px;
+  background:white;
+  flex-shrink:0;
+}
+
+#chat .chat-input input{
+  flex:1;
+  min-width:0;
+  border:0;
+  outline:none;
+  font-size:16px;
+  background:transparent;
+}
+
+#chat .chat-menu{
+  display:none;
+  position:absolute;
+  top:65px;
+  right:15px;
+  z-index:10;
+  background:white;
+  padding:15px;
+  border-radius:12px;
+  box-shadow:0 3px 15px #0002;
+}
+
+#chat .chat-menu.show{
+  display:block;
+ }
 </style>
 </head>
 <body>
@@ -518,31 +613,62 @@ body.chat-open #chat .ai-chat{
 </div>
 </div>
 
+
 <section class="panel" id="chat">
 
   <div class="ai-chat">
 
     <div class="chat-header">
-      <button class="secondary" onclick="closeTools()">←</button>
+
+      <button class="back-btn" onclick="closeTools()">
+        ← <span>Back</span>
+      </button>
+
       <h2>😊 Ask Arvind AI ⭐</h2>
+
+      <button class="chat-menu-btn"
+        onclick="document.getElementById('chatMenu').classList.toggle('show')">
+        ☰
+      </button>
+
+    </div>
+
+    <div class="chat-subtitle">
+      Your personal AI assistant
+    </div>
+
+    <div id="chatMenu" class="chat-menu">
+      <p>Chat Menu</p>
+      <button onclick="document.getElementById('chatMenu').classList.remove('show')">
+        Close Menu
+      </button>
     </div>
 
     <div class="chat-box">
       <div id="chatMessages">
-        <p>नमस्ते! मैं Arvind AI हूँ। आप मुझसे कुछ भी पूछ सकते हैं। 😊</p>
+        <p>नमस्ते! 👋 मैं Arvind AI हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?</p>
       </div>
     </div>
 
     <div class="chat-input">
-      <button class="chat-icon" onclick="alert('Plus Menu')">＋</button>
-      <input type="text" id="chatInput" placeholder="Message Arvind AI...">
+
+      <button class="chat-icon"
+        onclick="alert('Plus Menu')">＋</button>
+
+      <input type="text" id="chatInput"
+        placeholder="Message Arvind AI...">
+
       <button onclick="sendChat()">➤</button>
-      <button class="chat-icon" onclick="startVoice()">🎤</button>
+
+      <button class="chat-icon"
+        onclick="startVoice()">🎤</button>
+
     </div>
 
   </div>
 
 </section>
+ 
   
 <section class="panel" id="qr">
 <h2>📱 QR Code Generator</h2>
