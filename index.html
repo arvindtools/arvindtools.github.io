@@ -692,62 +692,673 @@ body.chat-open #chat .ai-chat{
 </div>
 
 
+
+<style>
+#chat.panel.active {
+  display: flex;
+  flex-direction: column;
+  height: calc(100dvh - 20px);
+  min-height: 500px;
+  padding: 0;
+  background: #fff;
+  color: #1f1f1f;
+  overflow: hidden;
+  border-radius: 14px;
+  position: relative;
+}
+
+#chat .arvind-chat-header {
+  padding: 12px 15px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #fff;
+  flex-shrink: 0;
+}
+
+#chat .arvind-chat-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+#chat .arvind-chat-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: #fff;
+  color: #1e293b;
+  font-size: 19px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#chat .arvind-chat-title {
+  font-size: 18px;
+  font-weight: 700;
+  color: #2563eb;
+  text-align: center;
+}
+
+#chat .arvind-chat-subtitle {
+  font-size: 13px;
+  color: #64748b;
+  margin-top: 6px;
+}
+
+#chat #arvindChatMessages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: #fff;
+}
+
+#chat .arvind-msg {
+  max-width: 85%;
+  padding: 11px 15px;
+  border-radius: 17px;
+  line-height: 1.5;
+  font-size: 15px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#chat .arvind-user {
+  align-self: flex-end;
+  background: #e8f0fe;
+  color: #1f1f1f;
+  border-bottom-right-radius: 4px;
+}
+
+#chat .arvind-ai {
+  align-self: flex-start;
+  background: #f1f3f4;
+  color: #1f1f1f;
+  border-bottom-left-radius: 4px;
+}
+
+#chat .arvind-msg img {
+  max-width: 100%;
+  border-radius: 10px;
+  margin-top: 7px;
+  display: block;
+}
+
+#chat .arvind-download {
+  margin-top: 8px;
+  padding: 7px 12px;
+  background: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+#chat .arvind-input-wrap {
+  padding: 10px 12px;
+  background: white;
+  border-top: 1px solid #e5e7eb;
+  position: relative;
+  flex-shrink: 0;
+}
+
+#chat .arvind-pill {
+  display: flex;
+  align-items: flex-end;
+  gap: 7px;
+  background: #f0f4f9;
+  border-radius: 25px;
+  padding: 7px 9px;
+}
+
+#chat #arvindChatInput {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  resize: none;
+  background: transparent;
+  font-size: 15px;
+  padding: 8px 3px;
+  max-height: 110px;
+  line-height: 1.4;
+  color: #1f2937;
+}
+
+#chat .arvind-act {
+  width: 37px;
+  height: 37px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #444746;
+  font-size: 19px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+#chat .arvind-send {
+  background: #0b57d0;
+  color: white;
+}
+
+#chat .arvind-mic-on {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+#chat #arvindChatMenu {
+  display: none;
+  position: absolute;
+  bottom: 75px;
+  left: 12px;
+  width: 210px;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 14px;
+  box-shadow: 0 8px 24px rgba(0,0,0,.15);
+  padding: 8px;
+  z-index: 100;
+}
+
+#chat #arvindChatMenu.show {
+  display: block;
+}
+
+#chat #arvindChatMenu button {
+  width: 100%;
+  padding: 11px;
+  border: none;
+  background: white;
+  text-align: left;
+  border-radius: 9px;
+  font-size: 14px;
+  cursor: pointer;
+  color: #1f2937;
+}
+
+#chat #arvindChatMenu button:active {
+  background: #f1f5f9;
+}
+
+#chat #arvindChatPreview {
+  display: none;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+#chat #arvindChatPreview img {
+  height: 55px;
+  max-width: 90px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+#chat #arvindChatDrawer {
+  position: absolute;
+  top: 0;
+  right: -290px;
+  width: 270px;
+  max-width: 85%;
+  height: 100%;
+  background: white;
+  z-index: 200;
+  transition: right .25s;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: -4px 0 20px rgba(0,0,0,.12);
+}
+
+#chat #arvindChatDrawer.open {
+  right: 0;
+}
+
+#chat .arvind-new-chat {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 11px;
+  background: #f8fafc;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#chat #arvindChatHistory {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#chat .arvind-history-item {
+  padding: 11px;
+  border-radius: 10px;
+  background: #f1f5f9;
+  font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+#chat .arvind-history-item span:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#chat .arvind-delete {
+  border: none;
+  background: transparent;
+  color: #ef4444;
+  font-size: 17px;
+  cursor: pointer;
+}
+
+@media(max-width:480px) {
+  #chat .arvind-chat-title {
+    font-size: 16px;
+  }
+}
+</style>
+
 <section class="panel" id="chat">
 
-  <div class="ai-chat">
+  <div class="arvind-chat-header">
+    <div class="arvind-chat-top">
 
-    <div class="chat-header">
+      <button class="arvind-chat-icon"
+        onclick="closeTools()">←</button>
 
-      <button class="back-btn" onclick="closeTools()">
-        ← <span>Back</span>
-      </button>
+      <div class="arvind-chat-title">
+        😊 Ask Arvind AI ⭐
+      </div>
 
-      <h2>😊 Ask Arvind AI ⭐</h2>
-
-      <button class="chat-menu-btn"
-        onclick="document.getElementById('chatMenu').classList.toggle('show')">
-        ☰
-      </button>
+      <button class="arvind-chat-icon"
+        onclick="arvindToggleDrawer(true)">☰</button>
 
     </div>
 
-    <div class="chat-subtitle">
+    <div class="arvind-chat-subtitle">
       Your personal AI assistant
     </div>
+  </div>
 
-    <div id="chatMenu" class="chat-menu">
-      <p>Chat Menu</p>
-      <button onclick="document.getElementById('chatMenu').classList.remove('show')">
-        Close Menu
+  <div id="arvindChatMessages"></div>
+
+  <div class="arvind-input-wrap">
+
+    <div id="arvindChatMenu">
+
+      <button onclick="arvindPickFile('image/*')">
+        🖼️ Photos
       </button>
-    </div>
 
-    <div class="chat-box">
-      <div id="chatMessages">
-        <p>नमस्ते! 👋 मैं Arvind AI हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?</p>
-      </div>
-    </div>
+      <button onclick="arvindPickFile('image/*','environment')">
+        📷 Camera
+      </button>
 
-    <div class="chat-input">
+      <button onclick="arvindPickFile('*/*')">
+        📁 Files
+      </button>
 
-      <button class="chat-icon"
-        onclick="alert('Plus Menu')">＋</button>
-
-      <textarea id="chatInput"
-  placeholder="Message Arvind AI..."
-  rows="1"
-  enterkeyhint="enter"></textarea>
-
-      <button onclick="sendChat()">➤</button>
-
-      <button class="chat-icon"
-        onclick="startVoice()">🎤</button>
+      <button onclick="arvindCreateImage()">
+        ✨ Image Create
+      </button>
 
     </div>
+
+    <div id="arvindChatPreview">
+      <img id="arvindPreviewImg">
+      <button class="arvind-act"
+        onclick="arvindClearPreview()">✕</button>
+    </div>
+
+    <div class="arvind-pill">
+
+      <button class="arvind-act"
+        onclick="arvindToggleMenu()">＋</button>
+
+      <textarea id="arvindChatInput"
+        rows="1"
+        placeholder="Message Arvind AI..."
+        oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"
+        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();arvindSend()}"></textarea>
+
+      <button class="arvind-act"
+        id="arvindMic"
+        onclick="arvindToggleMic()">🎤</button>
+
+      <button class="arvind-act arvind-send"
+        onclick="arvindSend()">➤</button>
+
+    </div>
+  </div>
+
+  <input type="file" id="arvindFileInput" hidden
+    onchange="arvindOnFile(event)">
+
+  <div id="arvindChatDrawer">
+
+    <button class="arvind-new-chat"
+      onclick="arvindNewChat()">＋ New Chat</button>
+
+    <div id="arvindChatHistory"></div>
+
+    <button class="arvind-new-chat"
+      onclick="arvindToggleDrawer(false)">Close</button>
 
   </div>
 
 </section>
+
+<script>
+(function(){
+
+  let chats = [];
+  try {
+    chats = JSON.parse(localStorage.getItem('arvind_chats') || '[]');
+    if (!Array.isArray(chats)) chats = [];
+  } catch(e) {
+    chats = [];
+  }
+
+  let curId = null;
+  let pendingImg = null;
+  let recognition = null;
+
+  const $ = id => document.getElementById(id);
+
+  function save() {
+    localStorage.setItem('arvind_chats', JSON.stringify(chats));
+    renderHistory();
+  }
+
+  function newChat() {
+    curId = Date.now();
+
+    chats.unshift({
+      id: curId,
+      title: 'New Chat',
+      msgs: [{
+        r: 'ai',
+        t: 'नमस्ते! 👋 मैं Arvind AI हूँ। आज मैं आपकी क्या मदद कर सकता हूँ?'
+      }]
+    });
+
+    save();
+    renderChat();
+    toggleDrawer(false);
+  }
+
+  function loadChat(id) {
+    curId = id;
+    renderChat();
+    toggleDrawer(false);
+  }
+
+  function deleteChat(id) {
+    chats = chats.filter(c => c.id !== id);
+
+    if (!chats.length) {
+      newChat();
+      return;
+    }
+
+    if (curId === id) curId = chats[0].id;
+
+    save();
+    renderChat();
+  }
+
+  function renderHistory() {
+    $('arvindChatHistory').innerHTML = '';
+
+    chats.forEach(c => {
+      const item = document.createElement('div');
+      item.className = 'arvind-history-item';
+
+      const title = document.createElement('span');
+      title.textContent = c.title || 'New Chat';
+      title.onclick = () => loadChat(c.id);
+
+      const del = document.createElement('button');
+      del.className = 'arvind-delete';
+      del.textContent = '🗑';
+      del.onclick = () => deleteChat(c.id);
+
+      item.append(title, del);
+      $('arvindChatHistory').appendChild(item);
+    });
+  }
+
+  function renderChat() {
+    const c = chats.find(x => x.id === curId);
+    const area = $('arvindChatMessages');
+
+    area.innerHTML = '';
+
+    (c ? c.msgs : []).forEach(m => {
+      const msg = document.createElement('div');
+      msg.className = 'arvind-msg ' +
+        (m.r === 'user' ? 'arvind-user' : 'arvind-ai');
+
+      msg.textContent = m.t || '';
+
+      if (m.img) {
+        const img = document.createElement('img');
+        img.src = m.img;
+        msg.appendChild(img);
+      }
+
+      if (m.dl && m.img) {
+        const btn = document.createElement('button');
+        btn.className = 'arvind-download';
+        btn.textContent = 'Download Image';
+        btn.onclick = () => downloadImage(m.img);
+        msg.appendChild(btn);
+      }
+
+      area.appendChild(msg);
+    });
+
+    area.scrollTop = area.scrollHeight;
+  }
+
+  function send() {
+    const input = $('arvindChatInput');
+    const t = input.value.trim();
+
+    if (!t && !pendingImg) return;
+
+    const c = chats.find(x => x.id === curId);
+    if (!c) return;
+
+    if (c.msgs.length === 1 && t) {
+      c.title = t.slice(0, 22);
+    }
+
+    c.msgs.push({
+      r: 'user',
+      t: t,
+      img: pendingImg
+    });
+
+    input.value = '';
+    input.style.height = 'auto';
+    clearPreview();
+    save();
+    renderChat();
+
+    setTimeout(() => {
+      const current = chats.find(x => x.id === curId);
+      if (!current) return;
+
+      current.msgs.push({
+        r: 'ai',
+        t: 'आपका मैसेज मिल गया! 😊 यह अभी डेमो चैट है। असली AI जवाब पाने के लिए AI API जोड़नी होगी।'
+      });
+
+      save();
+      renderChat();
+    }, 500);
+  }
+
+  function toggleMenu() {
+    $('arvindChatMenu').classList.toggle('show');
+  }
+
+  function toggleDrawer(open) {
+    $('arvindChatDrawer').classList.toggle('open', open);
+  }
+
+  function pickFile(accept, capture) {
+    $('arvindChatMenu').classList.remove('show');
+
+    const f = $('arvindFileInput');
+    f.accept = accept;
+
+    if (capture) f.setAttribute('capture', capture);
+    else f.removeAttribute('capture');
+
+    f.click();
+  }
+
+  function onFile(e) {
+    const f = e.target.files[0];
+    if (!f) return;
+
+    if (!f.type.startsWith('image/')) {
+      alert('अभी केवल फोटो चुनी जा सकती है।');
+      e.target.value = '';
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = () => {
+      pendingImg = reader.result;
+      $('arvindPreviewImg').src = reader.result;
+      $('arvindChatPreview').style.display = 'flex';
+    };
+
+    reader.readAsDataURL(f);
+    e.target.value = '';
+  }
+
+  function clearPreview() {
+    pendingImg = null;
+    $('arvindChatPreview').style.display = 'none';
+    $('arvindPreviewImg').src = '';
+  }
+
+  function createImage() {
+    $('arvindChatMenu').classList.remove('show');
+
+    const cv = document.createElement('canvas');
+    cv.width = 600;
+    cv.height = 350;
+
+    const ctx = cv.getContext('2d');
+    const gradient = ctx.createLinearGradient(0,0,600,350);
+
+    gradient.addColorStop(0,'#2563eb');
+    gradient.addColorStop(1,'#ec4899');
+
+    ctx.fillStyle = gradient;
+    ctx.fillRect(0,0,600,350);
+
+    ctx.fillStyle = '#fff';
+    ctx.font = 'bold 32px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('Ask Arvind AI',300,180);
+
+    const url = cv.toDataURL();
+    const c = chats.find(x => x.id === curId);
+
+    c.msgs.push({
+      r: 'ai',
+      t: 'यह एक डेमो इमेज है:',
+      img: url,
+      dl: true
+    });
+
+    save();
+    renderChat();
+  }
+
+  function downloadImage(url) {
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'arvind-ai.png';
+    a.click();
+  }
+
+  function toggleMic() {
+    const SR = window.SpeechRecognition ||
+      window.webkitSpeechRecognition;
+
+    if (!SR) {
+      alert('आपका ब्राउज़र Voice Recognition सपोर्ट नहीं करता।');
+      return;
+    }
+
+    if (recognition) {
+      recognition.stop();
+      return;
+    }
+
+    recognition = new SR();
+    recognition.lang = 'hi-IN';
+
+    $('arvindMic').classList.add('arvind-mic-on');
+
+    recognition.onresult = e => {
+      $('arvindChatInput').value +=
+        e.results[0][0].transcript;
+    };
+
+    recognition.onend = () => {
+      $('arvindMic').classList.remove('arvind-mic-on');
+      recognition = null;
+    };
+
+    recognition.onerror = () => {
+      $('arvindMic').classList.remove('arvind-mic-on');
+      recognition = null;
+    };
+
+    recognition.start();
+  }
+
+  window.arvindSend = send;
+  window.arvindNewChat = newChat;
+  window.arvindToggleMenu = toggleMenu;
+  window.arvindToggleDrawer = toggleDrawer;
+  window.arvindPickFile = pickFile;
+  window.arvindOnFile = onFile;
+  window.arvindClearPreview = clearPreview;
+  window.arvindCreateImage = createImage;
+  window.arvindToggleMic = toggleMic;
+
+  if (chats.length) {
+    curId = chats[0].id;
+    renderHistory();
+    renderChat();
+  } else {
+    newChat();
+  }
+
+})();
+</script>
+
  
   
 <section class="panel" id="qr">
