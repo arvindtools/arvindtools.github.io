@@ -666,16 +666,32 @@ function closeSideMenu(){
 }
 function openTool(id){
 
-  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+  const chatPanel = document.getElementById("chat");
+
+  if(id === "chat"){
+
+    if(!window.chatOriginalParent){
+      window.chatOriginalParent = chatPanel.parentNode;
+      window.chatOriginalNext = chatPanel.nextSibling;
+    }
+
+    document.body.appendChild(chatPanel);
+    document.body.classList.add("chat-open");
+
+  }else{
+    document.body.classList.remove("chat-open");
+  }
+
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.remove('active');
+  });
 
   document.getElementById(id).classList.add('active');
 
-  if(id === "chat"){
-  document.body.classList.add("chat-open");
-  window.scrollTo(0,0);
-}else{
-  document.body.classList.remove("chat-open");
-  document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  if(id !== "chat"){
+    document.getElementById(id).scrollIntoView({behavior:'smooth'});
+  }else{
+    window.scrollTo(0,0);
   }
 
   const toolNames = {
@@ -695,7 +711,7 @@ function openTool(id){
   localStorage.setItem("toolHistory", JSON.stringify(history));
 
   showUsageHistory();
-}
+   }
 
 function showUsageHistory(){
 
@@ -745,8 +761,23 @@ button.textContent =
 
 showUsageHistory();
 function closeTools(){
-document.body.classList.remove("chat-open");
-document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+
+  const chatPanel = document.getElementById("chat");
+
+  document.body.classList.remove("chat-open");
+
+  if(window.chatOriginalParent){
+    if(window.chatOriginalNext &&
+       window.chatOriginalNext.parentNode === window.chatOriginalParent){
+      window.chatOriginalParent.insertBefore(chatPanel, window.chatOriginalNext);
+    }else{
+      window.chatOriginalParent.appendChild(chatPanel);
+    }
+  }
+
+  document.querySelectorAll('.panel').forEach(p=>{
+    p.classList.remove('active');
+  });
 }
 function searchTools(){
 let q=document.getElementById('search').value.toLowerCase();
