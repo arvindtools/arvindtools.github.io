@@ -839,13 +839,14 @@ body.chat-open #chat .ai-chat{
   min-height: 58px;
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 6px 8px;
-  background: #f1f5f9;
-  border: 1px solid #e0e5ed;
-  border-radius: 40px;
-  box-shadow: 0 2px 6px rgba(0,0,0,.05);
+  gap: 8px;
+  padding: 7px 9px;
+  background: #f4f4f4;
+  border: 1px solid #e5e5e5;
+  border-radius: 30px;
+  box-shadow: none;
 }
+
 #chat .ga-input-pill textarea {
   flex: 1;
   min-width: 0;
@@ -856,30 +857,47 @@ body.chat-open #chat .ai-chat{
   color: #202124;
   font-size: 16px;
   line-height: 1.4;
-  padding: 8px 4px;
-  max-height: 80px;
+  padding: 9px 3px;
+  max-height: 90px;
   font-family: Arial,sans-serif;
 }
+
 #chat .ga-input-pill textarea::placeholder {
-  color: #9299a5;
+  color: #777;
 }
+
 #chat .ga-action {
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
   border-radius: 50%;
-  border: 1px solid #e1e5eb;
-  background: #fff;
-  color: #2563c7;
-  font-size: 22px;
+  border: none;
+  background: transparent;
+  color: #333;
+  font-size: 25px;
   cursor: pointer;
+  box-shadow: none;
 }
+
+#chat .ga-plus {
+  font-size: 29px;
+  font-weight: 400;
+}
+
+#chat .ga-mic {
+  font-size: 21px;
+}
+
 #chat .ga-send {
-  background: #175bc9;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  background: #111827;
   color: white;
   border: none;
-  font-size: 23px;
- }
+  font-size: 25px;
+  font-weight: bold;
+}
 #chat .ga-overlay {display:none;position:absolute;inset:0;z-index:20;background:rgba(0,0,0,.32);}
 #chat .ga-overlay.show {display:block;}
 #chat .ga-drawer {position:absolute;top:0;right:-85%;width:70%;max-width:380px;height:100%;z-index:21;background:#f8faff;transition:right .25s ease;display:flex;flex-direction:column;box-shadow:-3px 0 15px rgba(0,0,0,.12);}
@@ -919,14 +937,23 @@ body.chat-open #chat .ai-chat{
   <div class="ga-messages" id="gaMessages"></div>
 
   <div class="ga-input-area">
-    <div class="ga-input-pill">
-      <button class="ga-action" type="button" onclick="gaShowPlus()">＋</button>
-      <textarea id="gaInput" rows="1" placeholder="Message Arvind AI..."
-        oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"
-        onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();gaSend()}"></textarea>
-      <button class="ga-action" type="button" onclick="gaMic()">🎙</button>
-      <button class="ga-action ga-send" type="button" onclick="gaSend()">➤</button>
-    </div>
+  <div class="ga-input-pill">
+
+    <button class="ga-action ga-plus" type="button"
+      onclick="gaShowPlus()">＋</button>
+
+    <textarea id="gaInput" rows="1"
+      placeholder="Chat Arvind AI..."
+      oninput="this.style.height='auto';this.style.height=this.scrollHeight+'px'"
+      onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();gaSend()}"></textarea>
+
+    <button class="ga-action ga-mic" type="button"
+      onclick="gaMic()">🎙</button>
+
+    <button class="ga-action ga-send" type="button"
+      onclick="gaSend()">↑</button>
+
+  </div>
   </div>
 
   <div class="ga-overlay" id="gaOverlay" onclick="gaCloseHistory()"></div>
